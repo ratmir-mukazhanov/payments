@@ -3,7 +3,7 @@ package com.flowpay.flowpay_api.dto.flutterwave;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.math.BigDecimal;
 
-public record TransferResponse(
+public record FlutterwaveTransferResponse(
         @JsonProperty("status") String status,
         @JsonProperty("message") String message,
         @JsonProperty("data") TransferData data

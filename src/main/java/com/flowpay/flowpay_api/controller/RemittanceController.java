@@ -1,9 +1,9 @@
 package com.flowpay.flowpay_api.controller;
 
 import com.flowpay.flowpay_api.client.FlutterwaveClient;
-import com.flowpay.flowpay_api.dto.flutterwave.RateResponse;
+import com.flowpay.flowpay_api.dto.flutterwave.FlutterwaveRateResponse;
 import com.flowpay.flowpay_api.service.RemittanceOrchestratorService;
-import com.flowpay.flowpay_api.dto.flutterwave.TransferResponse;
+import com.flowpay.flowpay_api.dto.flutterwave.FlutterwaveTransferResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +22,7 @@ public class RemittanceController {
     private final FlutterwaveClient flutterwaveClient;
 
     @GetMapping("/quote")
-    public ResponseEntity<RateResponse> getTransferQuote(
+    public ResponseEntity<FlutterwaveRateResponse> getTransferQuote(
             @RequestParam("amountEur") BigDecimal amountEur,
             @RequestParam("targetCurrency") String targetCurrency
     ) {
@@ -45,7 +45,7 @@ public class RemittanceController {
                 "destination", destination
         );
 
-        RateResponse quote = flutterwaveClient.getExchangeRate(payload);
+        FlutterwaveRateResponse quote = flutterwaveClient.getExchangeRate(payload);
         return ResponseEntity.ok(quote);
     }
 
@@ -59,8 +59,8 @@ public class RemittanceController {
     ) {}
 
     @PostMapping("/send")
-    public ResponseEntity<TransferResponse> executeTransfer(@Valid @RequestBody SendRemittancePayload payload) {
-        TransferResponse response = orchestratorService.sendRemittance(
+    public ResponseEntity<FlutterwaveTransferResponse> executeTransfer(@Valid @RequestBody SendRemittancePayload payload) {
+        FlutterwaveTransferResponse response = orchestratorService.sendRemittance(
                 payload.swanAccountId(),
                 payload.amountEur(),
                 payload.destinationBankCode(),

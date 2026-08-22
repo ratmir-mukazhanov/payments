@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.math.BigDecimal;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class RateRequest {
+public class FlutterwaveRateRequest {
 
     @JsonProperty("source")
     private CurrencyInfo source;
@@ -13,7 +13,7 @@ public class RateRequest {
     @JsonProperty("destination")
     private CurrencyInfo destination;
 
-    public RateRequest(String sourceCurrency, BigDecimal sourceAmount, String destCurrency) {
+    public FlutterwaveRateRequest(String sourceCurrency, BigDecimal sourceAmount, String destCurrency) {
         this.source = new CurrencyInfo(sourceCurrency, sourceAmount);
         this.destination = new CurrencyInfo(destCurrency, null);
     }

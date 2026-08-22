@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 
-public record TransferRequest(
+public record FlutterwaveTransferRequest(
         @JsonProperty("account_bank") @NotBlank String accountBank,
         @JsonProperty("account_number") @NotBlank String accountNumber,
         @JsonProperty("amount") @NotNull @Positive BigDecimal amount,

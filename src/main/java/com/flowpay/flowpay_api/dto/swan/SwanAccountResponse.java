@@ -1,6 +1,6 @@
 package com.flowpay.flowpay_api.dto.swan;
 
-public record AccountResponse(
+public record SwanAccountResponse(
         String id,
         String iban,
         String bic,
